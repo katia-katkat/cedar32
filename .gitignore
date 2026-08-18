@@ -1,0 +1,18 @@
+# Simulator and compiler output
+sim/sim_build/
+sim/alu_ref_test
+sim/results.xml
+
+# Generated experiment data
+results/*.csv
+
+# Python tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editor and operating-system files
+.vscode/
+.idea/
+*.swp
+.DS_Store

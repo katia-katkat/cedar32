@@ -1,0 +1,21 @@
+name: Verify
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install system dependencies
+        run: sudo apt-get update && sudo apt-get install -y verilator gcc make python3-pip
+      - name: Install Python dependencies
+        run: python3 -m pip install 'cocotb>=1.8,<2'
+      - name: Run C reference-model checks
+        run: make c-model
+      - name: Lint RTL
+        run: make lint
+      - name: Run RTL simulation
+        run: make test
